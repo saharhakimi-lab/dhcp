@@ -192,6 +192,187 @@
         }
         h3.card-title { font-size: clamp(1.15rem, 2.8vw, 1.45rem); }
 
+        /* ---------- תמונה בטאב 1 ותצוגת הגדלה (Lightbox) ---------- */
+        .dhcp-img-block {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--line);
+        }
+        .dhcp-img-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .dhcp-img-caption {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+        .dhcp-img-open-btn {
+            min-height: 42px;
+            padding: 0 16px;
+            font-size: 0.8rem;
+        }
+        .dhcp-img-preview {
+            position: relative;
+            background: var(--bg);
+            border: 2px solid var(--line);
+            border-radius: 18px;
+            padding: 12px;
+            text-align: center;
+            cursor: zoom-in;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .dhcp-img-preview:hover {
+            border-color: var(--red);
+            box-shadow: var(--shadow);
+        }
+        .dhcp-img-preview img {
+            display: block;
+            max-width: 100%;
+            width: auto;
+            max-height: 520px;
+            margin: 0 auto;
+            border-radius: 12px;
+            background: #fff;
+        }
+        .dhcp-img-hint {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .dhcp-img-fallback {
+            display: none;
+            padding: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--red-text);
+            background: var(--red-soft);
+            border: 2px solid var(--red-edge);
+            border-radius: 12px;
+        }
+        .dhcp-img-fallback a {
+            color: var(--term);
+            text-decoration: underline;
+        }
+
+        .img-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(15, 10, 8, 0.92);
+            backdrop-filter: blur(4px);
+            flex-direction: column;
+        }
+        .img-modal.open {
+            display: flex;
+        }
+        .img-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 18px;
+            background: rgba(32, 21, 15, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            color: #fff;
+            flex-wrap: wrap;
+        }
+        .img-modal-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            font-family: var(--font-display);
+        }
+        .img-modal-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .img-modal-btn {
+            min-height: 40px;
+            min-width: 40px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .img-modal-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: #fff;
+        }
+        .img-modal-btn.close-btn {
+            background: #b91c1c;
+            border-color: #ef4444;
+        }
+        .img-modal-btn.close-btn:hover {
+            background: #991b1b;
+        }
+        .img-zoom-val {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            font-weight: 800;
+            min-width: 54px;
+            text-align: center;
+            color: #fde68a;
+        }
+        .img-modal-viewport {
+            position: relative;
+            flex: 1;
+            overflow: auto;
+            direction: ltr;
+            display: flex;
+            padding: 24px;
+            cursor: grab;
+            user-select: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .img-modal-viewport.dragging {
+            cursor: grabbing;
+        }
+        .img-modal-stage {
+            margin: auto;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .img-modal-img {
+            display: block;
+            max-width: none;
+            height: auto;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 14px 42px rgba(0, 0, 0, 0.55);
+            pointer-events: none;
+            -webkit-user-drag: none;
+        }
+        .img-modal-footer {
+            padding: 8px 16px;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.82);
+            background: rgba(32, 21, 15, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        @media (max-width: 600px) {
+            .img-modal-header { padding: 10px 12px; }
+            .img-modal-title { width: 100%; font-size: 0.82rem; }
+            .img-modal-btn { min-height: 36px; padding: 0 10px; font-size: 0.75rem; }
+            .img-modal-viewport { padding: 12px; }
+        }
+
         /* ---------- תיבות הסבר ואקורדיון ---------- */
         .accordion {
             background: var(--paper); border: 2px solid var(--line);
@@ -478,6 +659,37 @@
                     <p>
                         פרוטוקול <span class="eng-tag">DHCP</span> מקצה כתובות <span class="eng-tag">IP</span>, מסיכת רשת, שער ברירת מחדל ושרתי <span class="eng-tag">DNS</span> באופן אוטומטי לרכיבים ברשת דרך ארבעת שלבי תהליך <span class="eng-tag">DORA</span> כולל <span class="eng-tag">Discover</span>, <span class="eng-tag">Offer</span>, <span class="eng-tag">Request</span> ו-<span class="eng-tag">Acknowledge</span>. במקרה של חוסר מענה, מופעל מנגנון החירום <span class="eng-tag">APIPA</span> המקצה כתובת עצמית בטווח <span class="code-font">169.254.0.0/16</span> המאפשרת תקשורת מקומית בלבד בתוך ה-<span class="eng-tag">LAN</span> ללא יציאה לאינטרנט.
                     </p>
+                </div>
+
+                <!-- תמונה אינטראקטיבית: הגדלה, סגירה וגלילה עם העכבר -->
+                <div class="dhcp-img-block">
+                    <div class="dhcp-img-toolbar">
+                        <span class="dhcp-img-caption">🖼️ תרשים חזותי: <span class="eng-tag">DHCP</span></span>
+                        <button type="button" class="btn btn-dark dhcp-img-open-btn" onclick="openImgModal()">
+                            🔍 הגדל תמונה
+                        </button>
+                    </div>
+                    <div
+                        class="dhcp-img-preview"
+                        id="dhcpPreviewWrap"
+                        onclick="openImgModal()"
+                        role="button"
+                        tabindex="0"
+                        aria-label="לחץ להגדלת התמונה"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImgModal();}"
+                    >
+                        <img
+                            id="dhcpPreviewImg"
+                            src="https://lh3.googleusercontent.com/d/1fs0fYWuEBDfU0M0t_PIzvBJCXqwBnKL6"
+                            data-fallback="https://drive.google.com/thumbnail?id=1fs0fYWuEBDfU0M0t_PIzvBJCXqwBnKL6&sz=w2000"
+                            alt="תרשים הסבר על DHCP"
+                            onerror="handleImgFallback(this, 'dhcpImgFallback')"
+                        >
+                        <div class="dhcp-img-fallback" id="dhcpImgFallback" onclick="event.stopPropagation()">
+                            לא ניתן לטעון את התמונה ישירות. ודא שהקובץ ב-Google Drive מוגדר בשיתוף "כל מי שמקבל את הקישור יכול לצפות", או <a href="https://drive.google.com/file/d/1fs0fYWuEBDfU0M0t_PIzvBJCXqwBnKL6/view?usp=drivesdk" target="_blank" rel="noopener">פתח את התמונה בקישור המקורי</a>.
+                        </div>
+                        <div class="dhcp-img-hint">🔍 לחץ על התמונה להגדלה, זום וגלילה עם העכבר</div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -821,6 +1033,41 @@ Router config <span class="hint">Type the command to create DHCP pool and press 
 
     </main>
 
+    <!-- חלון הגדלת תמונה (Lightbox) עם זום, סגירה וגלילה עם העכבר -->
+    <div id="imgModal" class="img-modal" role="dialog" aria-modal="true" aria-label="תצוגה מוגדלת של התמונה">
+        <div class="img-modal-header">
+            <div class="img-modal-title">🖼️ תרשים חזותי: DHCP</div>
+            <div class="img-modal-controls">
+                <button type="button" class="img-modal-btn" onclick="zoomImg(-0.25)" aria-label="הקטן תמונה">−</button>
+                <span class="img-zoom-val" id="imgZoomVal">100%</span>
+                <button type="button" class="img-modal-btn" onclick="zoomImg(0.25)" aria-label="הגדל תמונה">+</button>
+                <button type="button" class="img-modal-btn" onclick="resetImgZoom()">↺ איפוס</button>
+                <button type="button" class="img-modal-btn" id="wheelModeBtn" onclick="toggleWheelMode()">גלגלת: גלילה</button>
+                <button type="button" class="img-modal-btn close-btn" id="imgModalCloseBtn" onclick="closeImgModal()">✕ סגור</button>
+            </div>
+        </div>
+        <div class="img-modal-viewport" id="imgModalViewport">
+            <div class="img-modal-stage" id="imgModalStage">
+                <img
+                    id="imgModalImg"
+                    class="img-modal-img"
+                    src="https://lh3.googleusercontent.com/d/1fs0fYWuEBDfU0M0t_PIzvBJCXqwBnKL6"
+                    data-fallback="https://drive.google.com/thumbnail?id=1fs0fYWuEBDfU0M0t_PIzvBJCXqwBnKL6&sz=w2000"
+                    alt="תרשים הסבר על DHCP בהגדלה"
+                    draggable="false"
+                    ondragstart="return false;"
+                    onerror="handleImgFallback(this, 'imgModalFallback')"
+                >
+                <div class="dhcp-img-fallback" id="imgModalFallback">
+                    לא ניתן לטעון את התמונה ישירות. <a href="https://drive.google.com/file/d/1fs0fYWuEBDfU0M0t_PIzvBJCXqwBnKL6/view?usp=drivesdk" target="_blank" rel="noopener">פתח את התמונה בקישור המקורי</a>.
+                </div>
+            </div>
+        </div>
+        <div class="img-modal-footer">
+            גרור עם העכבר או השתמש בגלגלת לגלילה • לחיצה כפולה או Ctrl+גלגלת לזום • Esc או לחיצה על הרקע לסגירה
+        </div>
+    </div>
+
     <!-- Floating Crazy Bot for Teacher -->
     <div class="floating-bot-container">
         <div id="bot-card" class="floating-bot-card" style="display: none;">
@@ -891,6 +1138,188 @@ Router config <span class="hint">Type the command to create DHCP pool and press 
 
         function toggleAcc(id){
             document.getElementById(id).classList.toggle("open");
+        }
+
+        // Image Lightbox: Zoom, Close & Mouse Scroll/Pan
+        let imgBaseWidth = 900;
+        let imgZoom = 1;
+        let wheelMode = 'scroll'; // 'scroll' | 'zoom'
+        let isDraggingImg = false;
+        let dragMoved = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let dragScrollLeft = 0;
+        let dragScrollTop = 0;
+
+        function handleImgFallback(img, fallbackMsgId) {
+            if (!img.dataset.triedFallback && img.dataset.fallback) {
+                img.dataset.triedFallback = '1';
+                img.src = img.dataset.fallback;
+                return;
+            }
+            img.style.display = 'none';
+            const msg = document.getElementById(fallbackMsgId);
+            if (msg) msg.style.display = 'block';
+        }
+
+        function setupModalImageSize() {
+            const vp = document.getElementById('imgModalViewport');
+            const img = document.getElementById('imgModalImg');
+            if (!vp || !img) return;
+            const availW = Math.max(240, vp.clientWidth - 48);
+            const availH = Math.max(200, vp.clientHeight - 48);
+            const natW = img.naturalWidth || availW;
+            const natH = img.naturalHeight || availH;
+            const scale = Math.min(availW / natW, availH / natH, 1.5);
+            imgBaseWidth = Math.max(200, Math.round(natW * scale));
+            imgZoom = 1;
+            img.style.width = imgBaseWidth + 'px';
+            img.style.height = 'auto';
+            document.getElementById('imgZoomVal').textContent = '100%';
+            vp.scrollLeft = 0;
+            vp.scrollTop = 0;
+        }
+
+        function openImgModal() {
+            const modal = document.getElementById('imgModal');
+            const preview = document.getElementById('dhcpPreviewImg');
+            const modalImg = document.getElementById('imgModalImg');
+            const modalFb = document.getElementById('imgModalFallback');
+            if (!modal || !preview || !modalImg) return;
+
+            const workingSrc = preview.currentSrc || preview.src;
+            if (modalImg.src !== workingSrc) {
+                modalImg.dataset.triedFallback = '';
+                modalImg.src = workingSrc;
+            }
+            modalImg.style.display = 'block';
+            if (modalFb) modalFb.style.display = 'none';
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            if (modalImg.complete && modalImg.naturalWidth > 0) {
+                setupModalImageSize();
+            } else {
+                modalImg.onload = setupModalImageSize;
+            }
+
+            const closeBtn = document.getElementById('imgModalCloseBtn');
+            if (closeBtn) closeBtn.focus();
+        }
+
+        function closeImgModal() {
+            const modal = document.getElementById('imgModal');
+            if (!modal || !modal.classList.contains('open')) return;
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+            const previewWrap = document.getElementById('dhcpPreviewWrap');
+            if (previewWrap) previewWrap.focus();
+        }
+
+        function applyImgZoom(newZoom, anchorX, anchorY) {
+            const vp = document.getElementById('imgModalViewport');
+            const img = document.getElementById('imgModalImg');
+            if (!vp || !img) return;
+
+            const clamped = Math.min(4.5, Math.max(0.5, Math.round(newZoom * 100) / 100));
+            if (clamped === imgZoom) return;
+
+            const vpRect = vp.getBoundingClientRect();
+            const imgRect = img.getBoundingClientRect();
+            const cx = anchorX !== undefined ? anchorX : vp.clientWidth / 2;
+            const cy = anchorY !== undefined ? anchorY : vp.clientHeight / 2;
+
+            const relX = (cx - (imgRect.left - vpRect.left)) / Math.max(1, imgRect.width);
+            const relY = (cy - (imgRect.top - vpRect.top)) / Math.max(1, imgRect.height);
+
+            imgZoom = clamped;
+            img.style.width = Math.round(imgBaseWidth * imgZoom) + 'px';
+            img.style.height = 'auto';
+
+            document.getElementById('imgZoomVal').textContent = Math.round(imgZoom * 100) + '%';
+
+            const newImgRect = img.getBoundingClientRect();
+            vp.scrollLeft += (newImgRect.left - vpRect.left + relX * newImgRect.width) - cx;
+            vp.scrollTop += (newImgRect.top - vpRect.top + relY * newImgRect.height) - cy;
+        }
+
+        function zoomImg(delta) {
+            applyImgZoom(imgZoom + delta);
+        }
+
+        function resetImgZoom() {
+            setupModalImageSize();
+        }
+
+        function toggleWheelMode() {
+            wheelMode = wheelMode === 'scroll' ? 'zoom' : 'scroll';
+            const btn = document.getElementById('wheelModeBtn');
+            if (btn) btn.textContent = wheelMode === 'scroll' ? 'גלגלת: גלילה' : 'גלגלת: זום';
+        }
+
+        function initImgModalEvents() {
+            const vp = document.getElementById('imgModalViewport');
+            if (!vp) return;
+
+            vp.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return;
+                isDraggingImg = true;
+                dragMoved = false;
+                dragStartX = e.clientX;
+                dragStartY = e.clientY;
+                dragScrollLeft = vp.scrollLeft;
+                dragScrollTop = vp.scrollTop;
+                vp.classList.add('dragging');
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDraggingImg) return;
+                const dx = e.clientX - dragStartX;
+                const dy = e.clientY - dragStartY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+                vp.scrollLeft = dragScrollLeft - dx;
+                vp.scrollTop = dragScrollTop - dy;
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isDraggingImg) return;
+                isDraggingImg = false;
+                vp.classList.remove('dragging');
+            });
+
+            vp.addEventListener('click', (e) => {
+                if (!dragMoved && e.target === vp) {
+                    closeImgModal();
+                }
+            });
+
+            vp.addEventListener('dblclick', (e) => {
+                const vpRect = vp.getBoundingClientRect();
+                const cx = e.clientX - vpRect.left;
+                const cy = e.clientY - vpRect.top;
+                applyImgZoom(imgZoom < 1.8 ? 2 : 1, cx, cy);
+            });
+
+            vp.addEventListener('wheel', (e) => {
+                if (e.ctrlKey || e.metaKey || wheelMode === 'zoom') {
+                    e.preventDefault();
+                    const vpRect = vp.getBoundingClientRect();
+                    const cx = e.clientX - vpRect.left;
+                    const cy = e.clientY - vpRect.top;
+                    const step = e.deltaY < 0 ? 0.2 : -0.2;
+                    applyImgZoom(imgZoom + step, cx, cy);
+                }
+            }, { passive: false });
+
+            document.addEventListener('keydown', (e) => {
+                const modal = document.getElementById('imgModal');
+                if (!modal || !modal.classList.contains('open')) return;
+                if (e.key === 'Escape') closeImgModal();
+                else if (e.key === '+' || e.key === '=') zoomImg(0.25);
+                else if (e.key === '-') zoomImg(-0.25);
+                else if (e.key === '0') resetImgZoom();
+            });
         }
 
         // Crazy Bot Tips logic
@@ -1500,6 +1929,7 @@ Router config <span class="hint">Type the command to create DHCP pool and press 
         // Init Default State
         window.onload = function() {
             try { applyDark(localStorage.getItem('dhcp_lesson_dark') === '1'); } catch (e) {}
+            initImgModalEvents();
             renderScenarios();
             renderQuiz();
             renderReflection();
